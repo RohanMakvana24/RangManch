@@ -1,0 +1,58 @@
+############################
+# OS Files
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Logs
+############################
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+############################
+# Environment Files
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# Node (React - front)
+############################
+front/node_modules/
+front/build/
+front/dist/
+front/.vite/
+front/.cache/
+
+############################
+# Laravel (backend)
+############################
+backend/vendor/
+backend/node_modules/
+backend/public/storage
+backend/storage/*.key
+backend/storage/app/public
+backend/storage/framework/cache
+backend/storage/framework/sessions
+backend/storage/framework/views
+backend/bootstrap/cache/*.php
+
+############################
+# Composer
+############################
+backend/composer.lock
+
+############################
+# IDE
+############################
+.vscode/
+.idea/
+
+############################
+# Testing
+############################
+coverage/
