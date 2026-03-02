@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30‑day flow • studio series</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 20%, #1a1f2e, #0d0f17);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #eef2fb;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+
+        .flow-container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            gap: 1.5rem;
+        }
+
+        .brand h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(130deg, #b3ccff, #9ba9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand p {
+            color: #8895b7;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .progress-panel {
+            background: rgba(20, 25, 40, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 60px;
+            padding: 0.7rem 1.8rem 0.7rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.6);
+        }
+
+        .stats {
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .stats .done {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .stats .total {
+            font-size: 1.2rem;
+            color: #6e7ea8;
+        }
+
+        .bar {
+            width: 200px;
+            height: 8px;
+            background: #262f47;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4f73ff, #b56aff);
+            border-radius: 100px;
+            transition: width 0.25s ease;
+        }
+
+        .reset {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #2d364f;
+            color: #b1c2ff;
+            width: 42px;
+            height: 42px;
+            border-radius: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1.2rem;
+        }
+
+        .reset:hover {
+            background: rgba(255, 80, 80, 0.1);
+            border-color: #ff6b6b;
+            color: #ffa3a3;
+            transform: rotate(25deg);
+        }
+
+        /* weeks grid */
+        .weeks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .week-block {
+            background: rgba(15, 20, 30, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2.2rem;
+            transition: 0.2s;
+        }
+
+        .week-block:hover {
+            border-color: rgba(95, 130, 255, 0.2);
+        }
+
+        .week-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .week-icon {
+            font-size: 2rem;
+            background: #20293f;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            color: #6f8cff;
+            border: 1px solid #333f60;
+        }
+
+        .week-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #e1eaff;
+        }
+
+        .week-sub {
+            color: #8e9fc3;
+            font-weight: 500;
+            margin-left: auto;
+            background: #1e263d;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #2d3855;
+        }
+
+        /* day cards */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .day-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.2rem 1.4rem 1.2rem;
+            backdrop-filter: blur(4px);
+            transition: all 0.15s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .day-card:hover {
+            background: rgba(30, 38, 60, 0.6);
+            border-color: #334155;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .day-number {
+            background: #1f2a44;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #9bb1ff;
+            border: 1px solid #31486c;
+        }
+
+        .day-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #f0f4ff;
+        }
+
+        .check-wrap {
+            margin-left: auto;
+        }
+
+        .check-wrap input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 26px;
+            height: 26px;
+            background: #1e263b;
+            border: 2px solid #384564;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        .check-wrap input[type="checkbox"]:checked {
+            background: #4f6eff;
+            border-color: #b1c6ff;
+        }
+
+        .check-wrap input[type="checkbox"]:checked::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 14px;
+            color: white;
+        }
+
+        .task-badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: 0.4rem;
+            padding-left: 0.2rem;
+        }
+
+        .task-badge {
+            background: #1d263e;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #bac8f0;
+            border: 1px solid #303d5b;
+            white-space: nowrap;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .task-badge i {
+            font-size: 0.6rem;
+            margin-right: 4px;
+            color: #6f8cff;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: flex-end;
+            font-size: 0.7rem;
+            color: #65759b;
+            margin-top: 0.2rem;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 4rem;
+            text-align: center;
+            color: #5f719b;
+            font-size: 0.9rem;
+            border-top: 1px solid #1f2940;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .checked .day-name {
+            text-decoration: line-through;
+            text-decoration-color: #5f8aff;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .progress-panel {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flow-container">
+        <!-- header -->
+        <div class="header">
+            <div class="brand">
+                <h1>📋 30·flow · Laravel + React</h1>
+                <p><i class="fa-regular fa-circle-check"></i> backend · subscription · frontend</p>
+            </div>
+            <div class="progress-panel">
+                <div class="stats">
+                    <span class="done" id="completed-count">0</span>
+                    <span class="total">/30</span>
+                </div>
+                <div class="bar">
+                    <div class="bar-fill" id="progress-fill" style="width:0%"></div>
+                </div>
+                <div class="reset" id="resetBtn" title="erase all progress">
+                    <i class="fas fa-rotate-left"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- weeks will be injected via js -->
+        <div class="weeks-grid" id="weeksGrid"></div>
+
+        <div class="footer-note">
+            <span><i class="fa-regular fa-floppy-disk"></i> auto‑saved in localStorage</span>
+            <span><i class="fa-regular fa-calendar"></i> 30 days · 4 weeks</span>
+            <span><i class="fa-regular fa-eye"></i> tick what you ship</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- TASKS DATA (30 days structured) ----------
+            const weeks = [
+                {
+                    title: 'WEEK 1 · Backend Foundation (Laravel)',
+                    icon: 'fa-gear',
+                    days: [
+                        { day: 1, name: 'Project Setup', tasks: ['Install Laravel', 'Setup MySQL', 'Configure .env', 'Setup Git', 'Services/Repositories', 'Install Sanctum'] },
+                        { day: 2, name: 'Authentication System', tasks: ['Register API', 'Login API', 'Logout', 'Sanctum token', 'Protect routes', 'Auth middleware'] },
+                        { day: 3, name: 'User Roles & Profile', tasks: ['role column', 'Role middleware', '/me endpoint', 'Update profile', 'Device tracking'] },
+                        { day: 4, name: 'Movies Database Design', tasks: ['migrations: movies, genres, movie_genre', 'models + relationships', 'Slug system'] },
+                        { day: 5, name: 'Admin Movie CRUD', tasks: ['MovieController', 'Upload thumbnail', 'Store video URL', 'Validation', 'API Resources'] },
+                        { day: 6, name: 'Genres + Filtering', tasks: ['Genre CRUD', 'Filter by genre', 'Featured API', 'Search API'] },
+                        { day: 7, name: 'Testing + Refactor', tasks: ['Postman testing', 'Clean structure', 'Refactor controllers', 'Response standardization'] }
+                    ]
+                },
+                {
+                    title: 'WEEK 2 · Subscription & Payments',
+                    icon: 'fa-credit-card',
+                    days: [
+                        { day: 8, name: 'Subscription Plan Table', tasks: ['subscription_plans migration', 'CRUD (admin)', 'Plan listing API'] },
+                        { day: 9, name: 'Subscriptions Logic', tasks: ['subscriptions table', 'Active sub middleware', 'Attach to user'] },
+                        { day: 10, name: 'Payment System', tasks: ['payments table', 'Fake payment logic', 'Status handling'] },
+                        { day: 11, name: 'Subscription Validation', tasks: ['Block if no sub', 'Expiration check', 'Device limit logic'] },
+                        { day: 12, name: 'Watch History', tasks: ['watch_histories table', 'Save progress', 'Continue watching API'] },
+                        { day: 13, name: 'Watchlist Feature', tasks: ['watchlists table', 'Add/remove', 'List watchlist'] },
+                        { day: 14, name: 'Queue + Email', tasks: ['Send sub email', 'Setup Queue', 'Redis (optional)'] }
+                    ]
+                },
+                {
+                    title: 'WEEK 3 · Advanced Backend & Optimization',
+                    icon: 'fa-rocket',
+                    days: [
+                        { day: 15, name: 'Recommendation (basic)', tasks: ['Suggest by genre', 'Suggest by history'] },
+                        { day: 16, name: 'Trending System', tasks: ['Count views', 'Redis counter', 'Trending API'] },
+                        { day: 17, name: 'Caching', tasks: ['Cache movie list', 'Cache featured', 'Clear on update'] },
+                        { day: 18, name: 'Secure Streaming', tasks: ['Signed video URLs', 'Protect direct access', 'Stream controller'] },
+                        { day: 19, name: 'Reviews & Ratings', tasks: ['reviews table', 'Rating average'] },
+                        { day: 20, name: 'Admin Dashboard APIs', tasks: ['Total users', 'Active subs', 'Revenue', 'Most watched'] },
+                        { day: 21, name: 'Final Backend Testing', tasks: ['API test cases', 'Edge cases', 'Rate limiting', 'Security'] }
+                    ]
+                },
+                {
+                    title: 'WEEK 4 · React Frontend',
+                    icon: 'fa-code',
+                    days: [
+                        { day: 22, name: 'React Setup', tasks: ['Vite + React', 'Tailwind', 'Router', 'Axios + interceptor'] },
+                        { day: 23, name: 'Auth UI', tasks: ['Login page', 'Register page', 'Protected routes', 'Store token'] },
+                        { day: 24, name: 'Home Page', tasks: ['Movie grid', 'Featured', 'Genre filter', 'Search bar'] },
+                        { day: 25, name: 'Movie Detail Page', tasks: ['Banner', 'Description', 'Trailer', 'Watchlist', 'Subscribe CTA'] },
+                        { day: 26, name: 'Subscription Page', tasks: ['Show plans', 'Buy button', 'Payment simulation'] },
+                        { day: 27, name: 'Video Player Page', tasks: ['React player', 'Resume progress', 'Auto-save'] },
+                        { day: 28, name: 'Profile Page', tasks: ['View sub', 'Watch history', 'Device mgmt'] },
+                        { day: 29, name: 'Admin Panel (React)', tasks: ['Movie CRUD UI', 'Plan mgmt', 'Dashboard stats'] },
+                        { day: 30, name: 'Final Polish', tasks: ['UI improvements', 'Mobile responsive', 'Error handling', 'Loading', 'Deployment'] }
+                    ]
+                }
+            ];
+
+            // ---------- RENDER GRID ----------
+            const weeksGrid = document.getElementById('weeksGrid');
+            function render() {
+                let html = '';
+                weeks.forEach(week => {
+                    html += `<div class="week-block">`;
+                    html += `<div class="week-head">`;
+                    html += `<div class="week-icon"><i class="fas ${week.icon}"></i></div>`;
+                    html += `<span class="week-title">${week.title}</span>`;
+                    html += `<span class="week-sub">${week.days.length} days</span>`;
+                    html += `</div><div class="days-grid">`;
+
+                    week.days.forEach(d => {
+                        const dayId = `day-${d.day}`;
+                        // build tasks badges
+                        const badges = d.tasks.map(t => `<span class="task-badge"><i class="fa-regular fa-circle"></i> ${t}</span>`).join('');
+
+                        html += `
+                            <div class="day-card" data-day-id="${dayId}">
+                                <div class="card-header">
+                                    <span class="day-number">DAY ${d.day}</span>
+                                    <span class="day-name">${d.name}</span>
+                                    <div class="check-wrap">
+                                        <input type="checkbox" class="day-checkbox" id="${dayId}" data-day="${d.day}">
+                                    </div>
+                                </div>
+                                <div class="task-badge-container">
+                                    ${badges}
+                                </div>
+                                <div class="card-footer">
+                                    <i class="fa-regular fa-list-check"></i> ${d.tasks.length} tasks
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`; // close days-grid & week-block
+                });
+                weeksGrid.innerHTML = html;
+            }
+
+            render();
+
+            // ---------- LOCALSTORAGE + PROGRESS ----------
+            const checkboxes = document.querySelectorAll('.day-checkbox');
+            const completedSpan = document.getElementById('completed-count');
+            const progressFill = document.getElementById('progress-fill');
+            const resetBtn = document.getElementById('resetBtn');
+            const TOTAL = 30;
+
+            // load saved state
+            function loadSaved() {
+                const saved = JSON.parse(localStorage.getItem('flow30_progress')) || {};
+                checkboxes.forEach(cb => {
+                    const day = cb.dataset.day;
+                    cb.checked = saved[day] === true;
+                });
+                updateProgress();
+            }
+
+            // update counter, bar & store
+            function updateProgress() {
+                const checked = document.querySelectorAll('.day-checkbox:checked').length;
+                completedSpan.textContent = checked;
+                progressFill.style.width = (checked / TOTAL * 100) + '%';
+
+                // build object and save
+                const state = {};
+                checkboxes.forEach(cb => {
+                    state[cb.dataset.day] = cb.checked;
+                });
+                localStorage.setItem('flow30_progress', JSON.stringify(state));
+
+                // optional: add class to parent card if checked? (visual)
+                document.querySelectorAll('.day-card').forEach(card => {
+                    const cb = card.querySelector('.day-checkbox');
+                    if (cb && cb.checked) {
+                        card.classList.add('checked');
+                    } else {
+                        card.classList.remove('checked');
+                    }
+                });
+            }
+
+            // attach listeners
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', updateProgress);
+            });
+
+            // reset
+            resetBtn.addEventListener('click', () => {
+                if (confirm('Reset all days? Your progress will be cleared.')) {
+                    checkboxes.forEach(cb => cb.checked = false);
+                    updateProgress();
+                }
+            });
+
+            // initial load
+            loadSaved();
+
+            // if any new checkboxes appear (should not, but just in case re-run)
+            // also we need to ensure that the checked class is applied on load
+            // we call updateProgress once which will set the class
+        })();
+    </script>
+    <!-- small style to reflect checked state -->
+    <style>
+        .day-card.checked .day-name {
+            text-decoration: line-through;
+            text-decoration-color: #6f8cff;
+            opacity: 0.7;
+        }
+        .day-card.checked .day-number {
+            background: #2a395a;
+            color: #aec3ff;
+        }
+    </style>
+</body>
+</html>
